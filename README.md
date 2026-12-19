@@ -17,8 +17,19 @@ ZIP SHA-256：`E6FEFB4F0A67CD2D0AF7E917108F6DE180F853E3C9FD277D099360C0EB3D81E0`
 
 ## 使用
 
+### 获取 Token 和 BindKey
+
+可使用第三方开源工具 [Xiaomi Cloud Tokens Extractor](https://github.com/PiotrMachowski/Xiaomi-cloud-tokens-extractor)。Windows 用户可在项目的 **Windows** 小节下载 `token_extractor.exe`。按工具提示登录自己的米家账号，选择与米家 App 一致的服务器区域（中国大陆选 `cn`），再按设备名称核对结果。
+
+- **3 Pro**：将 32 位 BLE Key 填入 BindKey 栏，另将 24 位 Token 填入 3 Pro 直连栏。
+- **10 Ultra**：将该设备自己的 24 位 Token 填入 10 Ultra 直连栏。
+
+请勿将工具输出、登录凭据或包含密钥的截图发到公开讨论区。
+
+### 连接设备
+
 1. 在 Windows 10/11 x64 上启用 BLE。将程序放在有写入权限的独立文件夹，退出旧版本再启动。
-2. 打开右上角设置，按需填写自己设备的凭据。3 Pro 广播使用 32 位十六进制 BindKey，主动读取与历史同步使用独立的 24 位十六进制 Token。10 Ultra 使用自己的 24 位十六进制 Token。分别点击加密保存。
+2. 打开右上角「设置」，填写对应设备的密钥，每填一项点击一次「加密保存」。
 3. 唤醒设备，等待收到广播。点击指标卡切换曲线。历史同步从首个缺口或下一条索引开始，按住 Shift 点击可全量同步。电量仅来自本机采样。
 4. 可在设置中切换主题或开启当前用户登录自启动。升级后检查启动项是否指向新版。
 
