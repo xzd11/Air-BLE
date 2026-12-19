@@ -1,0 +1,9 @@
+*
+!/.gitignore
+!/README.md
+!/build.ps1
+!/src/
+!/src/*.cs
+!/.github/
+!/.github/workflows/
+!/.github/workflows/build.yml
