@@ -1,0 +1,30 @@
+name: Publish Air-BLE 5.3
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-5.3.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'xzd11/Air-BLE' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          file=downloads/Air-BLE-5.3-Windows.zip
+          hash=e6fefb4f0a67cd2d0af7e917108f6de180f853e3c9fd277d099360c0eb3d81e0
+          echo "$hash  $file" | sha256sum -c -
+          unzip -t "$file"
+          gh release create v5.3.0 "$file" --target "$GITHUB_SHA" --title "Air-BLE 5.3 · Windows 蓝牙监控" --notes "下载下方 Assets 中的 **Air-BLE-5.3-Windows.zip**，解压至可写目录后运行 Air-BLE.exe。无需自行编译。程序未签名。
+
+          支持米家智能温湿度计 3 Pro 和酷态科 10 Ultra。需要 Windows x64、低功耗蓝牙和设备密钥。[查看使用说明](https://github.com/xzd11/Air-BLE#使用)
+
+          ZIP SHA-256: $hash"
