@@ -9,6 +9,12 @@ Windows 桌面蓝牙监控工具 · Air 5.3
 | 米家智能温湿度计 3 Pro | B9 9A | 温度、湿度、CO₂、电量、主动读取、设备小时记录增量同步 |
 | 酷态科 10 Ultra | 0E 66 | C1、C2、C3、A 端口电压、电流、功率及总功率 |
 
+## 下载
+
+[下载 Air-BLE 5.3 Windows x64 压缩包](https://github.com/xzd11/Air-BLE/raw/main/downloads/Air-BLE-5.3-Windows.zip) · 解压后运行 Air-BLE.exe
+
+ZIP SHA-256：`E6FEFB4F0A67CD2D0AF7E917108F6DE180F853E3C9FD277D099360C0EB3D81E0`
+
 ## 使用
 
 1. 在 Windows 10/11 x64 上启用 BLE。将程序放在有写入权限的独立文件夹，退出旧版本再启动。
